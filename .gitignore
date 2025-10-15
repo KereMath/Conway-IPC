@@ -1,0 +1,31 @@
+# Compiled backend
+backend/bin/
+backend/obj/
+*.o
+*.out
+
+# Node modules
+node_modules/
+
+# Angular build
+dist/
+.angular/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
