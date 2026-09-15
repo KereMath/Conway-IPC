@@ -27,7 +27,7 @@ if [ ! -d "node_modules" ]; then
     echo ""
 fi
 
-echo "Starting C backend server on port 8080..."
+echo "Starting C backend server on port 8081..."
 ./backend/bin/conway_server 20 20 &
 BACKEND_PID=$!
 

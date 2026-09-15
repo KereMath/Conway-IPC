@@ -32,7 +32,7 @@ src/                     Angular frontend (standalone components)
 proxy.conf.json          dev-server proxy: /api -> http://localhost:8081
 benchmark.py             REST-API latency benchmark (needs the `requests` package)
 BENCHMARK_RESULTS.txt    recorded benchmark write-up
-ARCHITECTURE.md          design notes (its diagram says port 8080; the code uses 8081)
+ARCHITECTURE.md          design notes
 start.sh                 builds and launches backend and frontend together
 ```
 
@@ -86,7 +86,7 @@ npm start          # ng serve on http://localhost:4200, proxying /api to :8081
 
 Open `http://localhost:4200`, draw a pattern on the left canvas, click "Load Pattern to Grid", then step one generation at a time or auto-run with the 50–1000 ms delay slider. The UI's grid is fixed at 20×20.
 
-`./start.sh` builds the backend if it is missing, installs frontend dependencies if they are missing, launches the server, and starts `npm start`. (Its banner prints "port 8080", but the server always listens on 8081.)
+`./start.sh` builds the backend if it is missing, installs frontend dependencies if they are missing, launches the server, and starts `npm start`.
 
 ### Driving the API with curl
 
@@ -117,4 +117,4 @@ A working demo with deliberate, known limitations:
 - **The HTTP server is minimal.** Single-threaded and blocking — one connection handled to completion at a time; a single `read()` of at most 4 KB per request; the request line and JSON body are parsed with `sscanf`, so `/api/set` accepts only the exact key order shown above. No TLS, no authentication, `Access-Control-Allow-Origin: *`. Local demo use only.
 - **Fixed limits.** Grid size is capped at 50×50 (`MAX_GRID_SIZE`); the port 8081 is hardcoded; the grid is not toroidal (edges do not wrap); there is no state persistence; the Angular UI is hardcoded to a 20×20 view regardless of the backend grid size.
 - **Unix only.** It relies on `fork`/`pipe`/`select` and BSD sockets and will not build on native Windows — use WSL.
-- **Housekeeping.** `ARCHITECTURE.md` and `start.sh` mention port 8080 while the code uses 8081; `package.json` declares the MIT license but the repository contains no `LICENSE` file.
+- **No test suite.** There are no automated tests. `benchmark.py` drives timing runs against the REST API, and its recorded output is in `BENCHMARK_RESULTS.txt`.

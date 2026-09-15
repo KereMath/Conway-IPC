@@ -21,7 +21,7 @@ This project implements Conway's Game of Life using a multi-process architecture
                          ▼
             ┌────────────────────────┐
             │   HTTP Server (C)      │
-            │   Port 8080            │
+            │   Port 8081            │
             └────────────┬───────────┘
                          │
                          ▼
